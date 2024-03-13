@@ -18,10 +18,10 @@ alias config-i3='vim ~/.config/i3/config'
 alias config-sx='vim ~/.config/sxhkd/sxhkdrc'
 alias config-alias='vim ~/.config/zsh/zsh_aliases'
 # pacman
-alias i='sudo pacman -S'
-alias r='sudo pacman -Rns'
+alias i='sudo apt install'
+alias r='sudo apt remove'
 alias pc='sudo pacman -Sc' # clean cache
-alias u='sudo pacman -Syu' # sync database and update
+alias u='sudo apt update & upgrade' # sync database and update
 alias s='sudo pacman -Ss'
 alias pl='pacman -Qq' # list installed packages
 alias pll='pacman -Qi' # list installed packages with details
@@ -29,7 +29,7 @@ alias yl='pacman -Qm' # list foreign packages
 alias yll='pacman -Qmi' # list foreign packages with details
 
 # yay
-alias yi='yay -S'
+alias yi='sudo snap install'
 alias yr='yay -Rns'
 alias yc='yay -c'
 alias yu='yay -Su'
