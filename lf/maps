@@ -41,6 +41,11 @@ map gp cd ~/Projects/
 map gD cd ~/.dotfiles/
 map gl cd ~/.local/
 
+map d
+map dd cut
+map dD trash
+map <delete> trash
+
 map S push w
 
 cmap <tab> cmd-menu-complete
