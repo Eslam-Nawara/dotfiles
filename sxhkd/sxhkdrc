@@ -111,7 +111,7 @@ super + p
 
 # Change keyboard layout
 super + space
-    ~/.scripts/language.sh
+    xkb-switch -n && pkill -SIGRTMIN+12 i3blocks
 
 super+End
 	exec shutdown now
