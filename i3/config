@@ -5,6 +5,7 @@ exec feh --bg-scale /home/eslam/Pictures/1.jpg
 exec nm-applet
 exec sxhkd
 exec picom
+exec xkbi3 -mode window -i3blocks SIGRTMIN+12
 
 floating_modifier $mod
 
