@@ -15,7 +15,7 @@ vim.opt.rtp:prepend(lazypath)
 local opts = {
   concurrency = 4,
   install = {
-    colorscheme = { "catppuccin" },
+    colorscheme = { "tokyonight", "habamax" },
   },
   change_detection = {
     enabled = true,

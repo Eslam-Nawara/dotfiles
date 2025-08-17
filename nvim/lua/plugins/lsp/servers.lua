@@ -5,13 +5,15 @@ M.setup = function()
 
   local servers = {
     "gopls",
-    "tsserver",
+    "ts_ls",
     "lua_ls",
     "clangd",
     "bashls",
     "dockerls",
     "jsonls",
     "rust_analyzer",
+    "ruff",
+    "pyright"
   }
 
   local additional_config = {
@@ -22,6 +24,7 @@ M.setup = function()
         },
       },
     },
+
     lua_ls = {
       settings = {
         Lua = {
@@ -43,7 +46,30 @@ M.setup = function()
         },
       },
     },
+
+    ruff = {
+      cmd = { "ruff", "server", "--preview" },
+      filetypes = { "python" },
+      root_dir = require("lspconfig").util.root_pattern("pyproject.toml", "setup.cfg", ".git"),
+      init_options = {
+        settings = {
+          args = {}, -- optional CLI args
+        },
+      },
+    },
+
+    pyright = {
+      settings = {
+        venvPath = ".",
+        venv = ".venv", -- or "venv", "env", depending on your setup
+        python = {
+          analysis = {
+          },
+        },
+      },
+    },
   }
+
 
   for _, server in ipairs(servers) do
     local default_config = {
@@ -60,6 +86,31 @@ M.setup = function()
 
     lspconfig[server].setup(default_config)
   end
-end
+  lspconfig.eslint.setup({
+    --- ...
+    on_attach = function(client, bufnr)
+      vim.api.nvim_create_autocmd("BufWritePre", {
+        buffer = bufnr,
+        command = "EslintFixAll",
+      })
+    end,
+  })
 
+  -- -- Setup auto command for Python files to run ruff check --fix on save
+  -- vim.api.nvim_create_autocmd("BufWritePre", {
+  --   pattern = "*.py",
+  --   callback = function()
+  --     local filename = vim.fn.expand("%:p")
+  --     if filename ~= "" then
+  --       vim.fn.jobstart({ "ruff", "check", "--fix", filename }, {
+  --         on_exit = function(_, exit_code)
+  --           if exit_code == 0 then
+  --             vim.cmd("checktime")
+  --           end
+  --         end
+  --       })
+  --     end
+  --   end,
+  -- })
+end
 return M

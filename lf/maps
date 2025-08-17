@@ -10,9 +10,8 @@ map ee extract
 
 map d
 map dd cut
-map dD delete
-map dt trash
-map <delete> delete
+map dD trash
+map <delete> trash
 
 map y
 map yy copy

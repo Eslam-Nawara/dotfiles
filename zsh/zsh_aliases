@@ -1,5 +1,5 @@
 # ls
-alias ls='exa -g --git --group-directories-first --color=auto'
+alias ls='eza -g --git --group-directories-first --color=auto'
 alias la='ls -a'
 alias ll='ls -l'
 alias lla='ll -la'
@@ -37,3 +37,4 @@ alias ys='yay -Ss'
 
 
 alias cls='printf "\033c"'
+alias cursor='cursor --no-sandbox'

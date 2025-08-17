@@ -42,6 +42,7 @@ return {
         "jose-elias-alvarez/null-ls.nvim",
         opts = function()
           local null_ls = require("null-ls")
+
           return {
             sources = {
               -- formatting
@@ -50,9 +51,14 @@ return {
               null_ls.builtins.formatting.eslint_d,
               null_ls.builtins.formatting.shfmt.with({ extra_args = { "-ci" } }),
               null_ls.builtins.formatting.rustfmt,
+              null_ls.builtins.formatting.markdownlint,
+              null_ls.builtins.formatting.prettier,
+              null_ls.builtins.formatting.ruff,
 
               -- diagnostics
               null_ls.builtins.diagnostics.eslint_d,
+              null_ls.builtins.diagnostics.golangci_lint.with({ extra_args = { "--config=/home/eslam/.golangci.yml" } }),
+              null_ls.builtins.diagnostics.ruff,
             },
             on_attach = require("utils.lsp").on_attach,
           }
