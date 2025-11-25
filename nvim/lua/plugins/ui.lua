@@ -53,7 +53,6 @@ return {
       },
       integrations = {
         cmp = true,
-        mason = true,
         fidget = false,
         gitsigns = true,
         nvimtree = false,

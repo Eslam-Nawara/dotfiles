@@ -98,8 +98,8 @@ super + grave
 	~/.scripts/container_layout.sh	
 
 # Frequent app workspace handler
-super + {w, t, i, s, a, c, o, v}
-	~/.scripts/app_handler.sh {brave, telegram, lf, spotify, anghami, code, okular, mpv}
+super + {w, t, i, s, a, c, o, v, g}
+	~/.scripts/app_handler.sh {brave, telegram, lf, spotify, anghami, cursor, okular, mpv, chat_gpt}
 
 # Move to scratchpad
 super + shift + p

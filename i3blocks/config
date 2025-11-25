@@ -8,9 +8,10 @@
 
 # Global properties
 full_text=|
-color=#FFFFFFFF
+color=#EEEEEEFF
 separator=false
 separator_block_width=4
+background=#1F1F1FFF
 
 [cpu]
 label=

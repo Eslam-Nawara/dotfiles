@@ -1,15 +1,16 @@
 set $mod Mod4
 
-# auto start
+# Auto start applications
 exec feh --bg-scale /home/eslam/Pictures/1.jpg
 exec nm-applet
 exec sxhkd
 exec picom
 exec xkbi3 -mode window -i3blocks SIGRTMIN+12
 
+# Floating modifier
 floating_modifier $mod
 
-# gaps
+# Gaps and borders
 for_window [class=".*"] border pixel 2
 default_border pixel 2
 default_floating_border pixel 2
@@ -18,45 +19,47 @@ hide_edge_borders smart
 gaps inner 7
 gaps outer 3
 
-font pango: myFonts 
+# Font
+font pango: myFonts
 
 # Define names for default workspaces for which we configure key bindings later on.
 # We use variables to avoid repeating the names in multiple places.
 set $terminal "1: "
 set $browser "2: "
 set $telegram "3: "
-set $music "4: 🎧"
-set $fileManager "5: "
-set $watch "6: "
-set $pdf "7: "
-set $discord "8: "
+set $fileManager "4: "
+set $watch "5: "
+set $pdf "6: "
+set $ws7 "7: "
+set $ws8 "8: "
 set $ws9 "9: "
 set $ws10 "10: "
 
-# switch to workspace
-bindsym $mod+1 workspace  $terminal
-bindsym $mod+2 workspace  $browser
-bindsym $mod+3 workspace  $telegram
-bindsym $mod+4 workspace  $music
-bindsym $mod+5 workspace  $fileManager
-bindsym $mod+6 workspace  $watch
-bindsym $mod+7 workspace  $pdf        
-bindsym $mod+8 workspace  $discord
-bindsym $mod+9 workspace  $ws9
-bindsym $mod+0 workspace  $ws10
+# Switch to workspace
+bindsym $mod+1 workspace $terminal
+bindsym $mod+2 workspace $browser
+bindsym $mod+3 workspace $telegram
+bindsym $mod+4 workspace $fileManager
+bindsym $mod+5 workspace $watch
+bindsym $mod+6 workspace $pdf
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+bindsym $mod+9 workspace $ws9
+bindsym $mod+0 workspace $ws10
 
-# move focused container to workspace
-bindsym $mod+Shift+1 move container to workspace  $terminal
-bindsym $mod+Shift+2 move container to workspace  $browser
-bindsym $mod+Shift+3 move container to workspace  $telegram
-bindsym $mod+Shift+4 move container to workspace  $music
-bindsym $mod+Shift+5 move container to workspace  $fileManager
-bindsym $mod+Shift+6 move container to workspace  $watch
-bindsym $mod+Shift+7 move container to workspace  $pdf        
-bindsym $mod+Shift+8 move container to workspace  $discord
-bindsym $mod+Shift+9 move container to workspace  $ws9
-bindsym $mod+Shift+0 move container to workspace  $ws10
+# Move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace $terminal
+bindsym $mod+Shift+2 move container to workspace $browser
+bindsym $mod+Shift+3 move container to workspace $telegram
+bindsym $mod+Shift+4 move container to workspace $fileManager
+bindsym $mod+Shift+5 move container to workspace $watch
+bindsym $mod+Shift+6 move container to workspace $pdf
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
 
+# Window assignments
 assign [class="mpv"] $watch
 assign [class="lf"] $fileManager
 assign [class="syncplay"] $watch
@@ -66,7 +69,10 @@ assign [class="TelegramDesktop"] $telegram
 assign [class="discord"] $discord
 assign [class="okular"] $pdf
 assign [class="anghami"] $music
+assign [class="Chat-gpt"] $terminal
+assign [class="Cursor"] $terminal
 
+# Status bar
 bar {
     status_command i3blocks 
     i3bar_command i3bar --transparency
@@ -75,28 +81,28 @@ bar {
     bindsym button1 nop
     strip_workspace_numbers yes
     workspace_min_width 30
+    
     colors {
-        background  #17171780
-        separator   #757575FF
+        background #1F1F1FFF
+        separator #757575FF
 
         #                   border      background   text
-        focused_workspace   #17171780   #17171780    #FFFFFFFF
-        inactive_workspace  #17171780   #17171780    #70707033
-        urgent_workspace    #17171780   #17171780    #C40808FF
-        binding_mode        #17171780   #17171780    #FFFFFFFF
+        focused_workspace   #1F1F1FFF   #1F1F1FFF    #EEEEEEFF
+        inactive_workspace  #1F1F1FFF   #1F1F1FFF    #666666FF
+        urgent_workspace    #1F1F1FFF   #1F1F1FFF    #C40808FF
+        binding_mode        #1F1F1FFF   #1F1F1FFF    #EEEEEEFF
     }
 }
 
-
+# Transfer mode
 mode "Transfer" {
     bindsym w exec ~/.scripts/app_handler.sh "mt_browser";     mode "default"
     bindsym t exec ~/.scripts/app_handler.sh "mt_telegram";    mode "default"
     bindsym l exec ~/.scripts/app_handler.sh "mt_lf";          mode "default"
-    bindsym s exec ~/.scripts/app_handler.sh "mt_music";       mode "default"
-    bindsym a exec ~/.scripts/app_handler.sh "mt_music";       mode "default"
     bindsym d exec ~/.scripts/app_handler.sh "mt_discord";     mode "default"
-    bindsym c exec ~/.scripts/app_handler.sh "mt_code";        mode "default"
     bindsym o exec ~/.scripts/app_handler.sh "mt_okular";      mode "default"
     bindsym v exec ~/.scripts/app_handler.sh "mt_Mpv";         mode "default"
-    bindsym Escape mode "default";
+    bindsym g exec ~/.scripts/app_handler.sh "mt_chat_gpt";    mode "default"
+    bindsym c exec ~/.scripts/app_handler.sh "mt_cursor";      mode "default"
+    bindsym Escape mode "default"
 }

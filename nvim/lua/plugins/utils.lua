@@ -7,19 +7,6 @@ return {
   { "numToStr/Comment.nvim",    config = true, event = "VeryLazy" },
   { "kylechui/nvim-surround",   version = "*", event = "VeryLazy", config = true },
   {
-    "williamboman/mason.nvim",
-    build = ":MasonUpdate",
-    opts = {
-      ui = {
-        icons = {
-          package_installed = "✓",
-          package_pending = "➜",
-          package_uninstalled = "✗",
-        },
-      },
-    },
-  },
-  {
     "stevearc/oil.nvim",
     opts = { default_file_explorer = false },
     cmd = "Oil",

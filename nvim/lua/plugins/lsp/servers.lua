@@ -5,17 +5,18 @@ M.setup = function()
 
   local servers = {
     "gopls",
-    "tsserver",
+    "ts_ls",
     "lua_ls",
     "clangd",
     "bashls",
     "dockerls",
     "jsonls",
-    "rust_analyzer",
+    "pyright",
+    "ruff",
   }
 
   local additional_config = {
-    tsserver = {
+    ts_ls = {
       init_options = {
         preferences = {
           disableSuggestions = true,
@@ -40,6 +41,25 @@ M.setup = function()
           telemetry = {
             enable = false,
           },
+        },
+      },
+    },
+    pyright = {
+      settings = {
+        python = {
+          analysis = {
+            typeCheckingMode = "basic",
+            autoSearchPaths = true,
+            useLibraryCodeForTypes = true,
+            diagnosticMode = "workspace",
+          },
+        },
+      },
+    },
+    ruff = {
+      init_options = {
+        settings = {
+          args = {},
         },
       },
     },
